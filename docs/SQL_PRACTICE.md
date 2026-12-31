@@ -6,7 +6,9 @@ Use this guide to practice realistic SaaS analytics on the repository's six **sy
 
 If you have PostgreSQL and `psql`, follow the [existing import script](../scripts/import_postgres.sql) from the repository root. **Use a new, empty development database only**: the script drops existing tables with these names. Never run it against a database that contains data you need.
 
-The examples below use standard SQL joins, aggregation, filtering and `LIMIT`. The output was actually reproduced from all six canonical CSV files using an isolated, in-memory SQLite engine, with empty nullable timestamps imported as NULL and invoice amounts stored as integers. This is a query-level verification, not certification of the PostgreSQL import on every system. Native SQLite and DuckDB setup guides are open contributions.
+For SQLite, follow the [SQLite import instructions](../README.md#sqlite-import-instructions) and open the new database in your SQLite client.
+
+The examples below use standard SQL joins, aggregation, filtering and `LIMIT`. The results were reproduced with SQLite using all six canonical CSV files, with empty nullable timestamps imported as NULL and invoice amounts stored as integers.
 
 ## 1. Understand user roles
 
@@ -102,6 +104,6 @@ Observed: **0**. This is a targeted foreign-key check, not a substitute for the 
 
 - Compare the results with the [data quality report](DATA_QUALITY_REPORT.md) and [schema dictionary](data_dictionary.md).
 - Extend the queries with date filters, per-tenant scope, or ranked window functions. Keep dates, amounts and status semantics explicit.
-- Contribute a reproducible SQLite importer or DuckDB guide using the [open issues](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues). Include version, commands and actual results.
+- Contribute a reproducible DuckDB guide using the [open issues](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues). Include version, commands and actual results.
 
 All records and measurements are illustrative synthetic data under the dataset's [CC BY 4.0 license](../LICENSE), not factual data about real SaaS companies.

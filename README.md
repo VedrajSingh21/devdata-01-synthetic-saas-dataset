@@ -194,6 +194,29 @@ Run the automated validation suite to test schema conformance, referential integ
 python scripts/validate.py
 ```
 
+### SQLite Import Instructions
+
+From the repository root, use Python's standard library to load the six
+checked-in CSVs into a new database. Choose a path in an existing directory.
+
+```bash
+python scripts/import_sqlite.py devdata.sqlite3
+```
+
+The command reports 19,800 imported rows. It builds the database in a temporary
+directory beside the destination and uses a hard link to publish the completed
+file. This requires a filesystem that supports hard links. If the path already
+exists, the command exits with code 1 and leaves the file unchanged.
+
+Open `devdata.sqlite3` in a SQLite client to try the [practice queries](docs/SQL_PRACTICE.md).
+Timestamps remain ISO 8601 text. Blank `ended_at`, `paid_at` and `resolved_at`
+values become SQL `NULL`, and `amount_minor` is an integer. The importer enables
+foreign keys, including a check that each ticket belongs to its creator's
+organization. SQLite connections have their own settings, so run
+`PRAGMA foreign_keys = ON` in each new session before editing data.
+
+Run `python -m unittest discover -s tests` to test the importer with temporary databases.
+
 ### PostgreSQL Import Instructions
 
 A ready-to-run SQL schema file with table DDL, foreign key constraints, indexes, and `\copy` commands is provided in [`scripts/import_postgres.sql`](scripts/import_postgres.sql).
@@ -257,7 +280,10 @@ devdata-01-synthetic-saas-dataset/
 ├── scripts/
 │   ├── generate.py                      # Deterministic Python generator (seed=42)
 │   ├── validate.py                      # Comprehensive validation suite
+│   ├── import_sqlite.py                 # SQLite schema and CSV importer
 │   └── import_postgres.sql              # PostgreSQL DDL and CSV import script
+├── tests/
+│   └── test_import_sqlite.py            # SQLite import and integrity checks
 ├── notebooks/
 │   └── example_analysis.ipynb           # Sample exploratory analytics notebook
 ├── docs/
@@ -282,10 +308,10 @@ You can explore the files, query them using Kaggle Notebooks, or download the co
 
 ## Contributing
 
-Two useful, scoped starter tasks are open: [SQLite importer](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues/1) and [DuckDB analytics quickstart](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues/2). Both are intended for genuine, reproducible contributions with no paid services or credentials.
+The [DuckDB analytics quickstart](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues/2) is a scoped starter task that needs no paid services or credentials.
 
 
-Contributions, feedback, and issue reports are welcome! If you find a data consistency bug, have a suggestion for additional business scenarios, or want to contribute import scripts for other databases (e.g., MySQL, SQLite, DuckDB), please feel free to open an issue or submit a pull request.
+Contributions, feedback, and issue reports are welcome! If you find a data consistency bug, have a suggestion for additional business scenarios, or want to contribute import scripts for other databases (e.g., MySQL, DuckDB), please feel free to open an issue or submit a pull request.
 
 1. Fork the repository.
 2. Create your feature branch (`git checkout -b feature/new-database-import`).
