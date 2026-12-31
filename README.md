@@ -14,7 +14,7 @@
 
 ---
 
-**Start exploring:** [SQL practice guide (seven verified queries)](docs/SQL_PRACTICE.md) · [Data quality report](docs/DATA_QUALITY_REPORT.md) · [Contribute](#contributing)
+**Start exploring:** [SQL practice guide (seven verified queries)](docs/SQL_PRACTICE.md) · [DuckDB quickstart](docs/DUCKDB.md) · [Data quality report](docs/DATA_QUALITY_REPORT.md) · [Contribute](#contributing)
 
 ## Why I Created This Dataset
 
