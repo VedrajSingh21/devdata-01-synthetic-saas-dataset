@@ -104,6 +104,6 @@ Observed: **0**. This is a targeted foreign-key check, not a substitute for the 
 
 - Compare the results with the [data quality report](DATA_QUALITY_REPORT.md) and [schema dictionary](data_dictionary.md).
 - Extend the queries with date filters, per-tenant scope, or ranked window functions. Keep dates, amounts and status semantics explicit.
-- Contribute a reproducible DuckDB guide using the [open issues](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues). Include version, commands and actual results.
+- Try the [DuckDB quickstart](DUCKDB.md), reproduce its top-organization activity results, then contribute a new reproducible query using the [open issues](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues). Include the engine version, commands and actual results.
 
 All records and measurements are illustrative synthetic data under the dataset's [CC BY 4.0 license](../LICENSE), not factual data about real SaaS companies.

@@ -308,7 +308,7 @@ You can explore the files, query them using Kaggle Notebooks, or download the co
 
 ## Contributing
 
-The [DuckDB analytics quickstart](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues/2) is a scoped starter task that needs no paid services or credentials.
+The [SQLite importer](#sqlite-import-instructions) and [DuckDB analytics quickstart](docs/DUCKDB.md) were contributed by Pybsama and ChalieAD, respectively. Try either local workflow, then share a reproducible new query or report a problem through the [open issues](https://github.com/VedrajSingh21/devdata-01-synthetic-saas-dataset/issues). No paid services or credentials are needed.
 
 
 Contributions, feedback, and issue reports are welcome! If you find a data consistency bug, have a suggestion for additional business scenarios, or want to contribute import scripts for other databases (e.g., MySQL, DuckDB), please feel free to open an issue or submit a pull request.
